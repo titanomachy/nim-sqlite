@@ -14,14 +14,57 @@ Your users don't need to install SQLite separately.
 
 ## Table of contents
 
-| Section | Topics |
-| --- | --- |
-| [Getting started](#getting-started) | [Installation](#installation) · [Quick start](#quick-start) |
-| [Queries and data types](#queries-and-data-types) | [Binding values](#binding-values) · [Reading rows](#reading-rows) · [Values and custom types](#values-and-custom-types) |
-| [Transactions and statements](#transactions-and-statements) | [Transactions and bulk operations](#transactions-and-bulk-operations) · [Prepared statements](#prepared-statements) |
-| [Database management](#database-management) | [Opening a connection](#opening-a-connection) · [Handling errors](#handling-errors) · [Deadlines and backups](#deadlines-and-backups) |
-| **Reference** | [Documentation](https://titanomachy.github.io/nim-sqlite/) · [Examples](examples) · [Safety and hardening](SAFETY.md) |
-| [Project](#project) | [Development](#development) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE) |
+<details open>
+<summary><strong><a href="#getting-started">Getting started</a></strong></summary>
+
+├── [Installation](#installation)<br>
+└── [Quick start](#quick-start)
+
+</details>
+
+<details open>
+<summary><strong><a href="#queries-and-data-types">Queries and data types</a></strong></summary>
+
+├── [Binding values](#binding-values)<br>
+├── [Reading rows](#reading-rows)<br>
+└── [Values and custom types](#values-and-custom-types)
+
+</details>
+
+<details open>
+<summary><strong><a href="#transactions-and-statements">Transactions and statements</a></strong></summary>
+
+├── [Transactions and bulk operations](#transactions-and-bulk-operations)<br>
+└── [Prepared statements](#prepared-statements)
+
+</details>
+
+<details open>
+<summary><strong><a href="#database-management">Database management</a></strong></summary>
+
+├── [Opening a connection](#opening-a-connection)<br>
+├── [Handling errors](#handling-errors)<br>
+└── [Deadlines and backups](#deadlines-and-backups)
+
+</details>
+
+<details open>
+<summary><strong>Reference</strong></summary>
+
+├── [Documentation](https://titanomachy.github.io/nim-sqlite/)<br>
+├── [Examples](examples)<br>
+└── [Safety and hardening](SAFETY.md)
+
+</details>
+
+<details open>
+<summary><strong><a href="#project">Project</a></strong></summary>
+
+├── [Development](#development)<br>
+├── [Changelog](CHANGELOG.md)<br>
+└── [MIT License](LICENSE)
+
+</details>
 
 ## Getting started
 
