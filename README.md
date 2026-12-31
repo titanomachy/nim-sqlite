@@ -3,8 +3,6 @@
 [![CI](https://github.com/titanomachy/nim-sqlite/actions/workflows/main.yml/badge.svg)](https://github.com/titanomachy/nim-sqlite/actions/workflows/main.yml)
 [![Code coverage](https://titanomachy.github.io/nim-sqlite/coverage.svg)](https://github.com/titanomachy/nim-sqlite/actions)
 
-[Documentation](https://titanomachy.github.io/nim-sqlite/) · [Examples](examples) · [Safety and hardening](SAFETY.md) · [MIT License](LICENSE)
-
 `nim-sqlite` is a type-safe SQLite library for Nim. Write SQL, pass Nim values
 as parameters, and unpack query results into typed tuples.
 
@@ -16,21 +14,18 @@ Your users don't need to install SQLite separately.
 
 ## Table of contents
 
-- [Installation](#installation)
-- [Quick start](#quick-start)
-- [Binding values](#binding-values)
-- [Reading rows](#reading-rows)
-- [Values and custom types](#values-and-custom-types)
-- [Transactions and bulk operations](#transactions-and-bulk-operations)
-- [Prepared statements](#prepared-statements)
-- [Opening a connection](#opening-a-connection)
-- [Handling errors](#handling-errors)
-- [Deadlines and backups](#deadlines-and-backups)
-- [More resources](#more-resources)
-- [Development](#development)
-- [License](#license)
+| Section | Topics |
+| --- | --- |
+| [Getting started](#getting-started) | [Installation](#installation) · [Quick start](#quick-start) |
+| [Queries and data types](#queries-and-data-types) | [Binding values](#binding-values) · [Reading rows](#reading-rows) · [Values and custom types](#values-and-custom-types) |
+| [Transactions and statements](#transactions-and-statements) | [Transactions and bulk operations](#transactions-and-bulk-operations) · [Prepared statements](#prepared-statements) |
+| [Database management](#database-management) | [Opening a connection](#opening-a-connection) · [Handling errors](#handling-errors) · [Deadlines and backups](#deadlines-and-backups) |
+| **Reference** | [Documentation](https://titanomachy.github.io/nim-sqlite/) · [Examples](examples) · [Safety and hardening](SAFETY.md) |
+| [Project](#project) | [Development](#development) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE) |
 
-## Installation
+## Getting started
+
+### Installation
 
 You'll need Nim 2.2.10 or newer and a C compiler supported by Nim.
 Install the package with Nimble.
@@ -39,7 +34,7 @@ Install the package with Nimble.
 nimble install nim_sqlite
 ```
 
-## Quick start
+### Quick start
 
 Save this as `people.nim` and run `nim r people.nim`. It creates an in-memory
 database, inserts two people, and reads them back in ID order.
@@ -77,7 +72,9 @@ ends, even if an exception occurs. Passing `nil` stores Grace's age as SQL
 You can try the following query examples inside the same `withDatabase`
 block, after the loop.
 
-## Binding values
+## Queries and data types
+
+### Binding values
 
 Use `db.exec` for a single statement when you don't need rows back. Pass
 values separately from the SQL, in the same order as the `?` placeholders.
@@ -86,14 +83,15 @@ values separately from the SQL, in the same order as the `?` placeholders.
 db.exec("UPDATE person SET age = ? WHERE name = ?", 37, "Ada")
 ```
 
-For named parameters, pass a named tuple. Field order doesn't matter.
+For [named parameters](examples/named_parameters.nim), pass a named tuple.
+Field order doesn't matter.
 
 ```nim
 db.exec("UPDATE person SET age = :age WHERE name = :name",
         (name: "Ada", age: 37))
 ```
 
-## Reading rows
+### Reading rows
 
 | What you need | Call | Result |
 | --- | --- | --- |
@@ -129,7 +127,7 @@ For writes with `RETURNING`, a row can arrive before the write commits.
 `one`, `value`, and an early exit from `iterate` can still raise `SqliteError`
 when the statement resets.
 
-## Values and custom types
+### Values and custom types
 
 | Nim value | SQLite storage class |
 | --- | --- |
@@ -140,14 +138,17 @@ when the statement resets.
 | `some(value)` | Same as `value` |
 | `none(T)` or `nil` | `NULL` |
 
-Use `Option[T]` for nullable columns. Built-in conversions check the SQLite
-storage class and integer range, raising `SqliteError` on a mismatch.
+Use `Option[T]` for nullable columns. The [BLOBs and NULLs example](examples/blobs_and_nulls.nim)
+shows how to read binary data and optional text. Built-in conversions check
+the SQLite storage class and integer range, raising `SqliteError` on a mismatch.
 
 To bind and unpack your own types, define `toDb` and `fromDb` overloads.
 The [custom types example](examples/custom_types.nim) stores a Nim `Time`
 as a Unix timestamp.
 
-## Transactions and bulk operations
+## Transactions and statements
+
+### Transactions and bulk operations
 
 Use `db.transaction` when several changes must succeed together. The block
 commits on success and rolls back if an exception escapes.
@@ -183,7 +184,7 @@ earlier, use `db.transaction(TransactionMode.immediate)` or
 `db.transaction(TransactionMode.exclusive)` for the outermost block.
 See the [transfer example](examples/transactions.nim) for a nested transaction.
 
-## Prepared statements
+### Prepared statements
 
 The connection caches up to 100 statements by default. For explicit reuse,
 `withStatement` prepares a statement once and finalizes it when the block ends.
@@ -201,7 +202,9 @@ Prepared statements support `exec`, `execMany`, `iterate`, `all`, `one`, and
 with `db.stmt` yourself, call `finalize()` in a `finally` block as shown in
 [prepared statements](examples/prepared_statements.nim).
 
-## Opening a connection
+## Database management
+
+### Opening a connection
 
 To keep data between runs, use a file path in place of `":memory:"`.
 By default, `withDatabase("app.sqlite")` opens the file or creates it.
@@ -241,7 +244,7 @@ Enable `allowExtensions` only for trusted native extensions. `loadExtension`
 enables loading for one call and disables it afterward.
 See [Safety and hardening](SAFETY.md) for details.
 
-## Handling errors
+### Handling errors
 
 Catch `SqliteError` for SQLite failures, invalid input, and conversion errors.
 Use `primaryCode` for the general category or `extendedCode` for a specific
@@ -267,7 +270,7 @@ still name schema objects or SQL tokens.
 
 Using a closed connection or a finalized statement raises `SqliteUsageError`.
 
-## Deadlines and backups
+### Deadlines and backups
 
 Use `withDeadline` to set a time limit in milliseconds. SQLite checks progress at
 intervals, so cancellation can take effect after the requested time.
@@ -300,14 +303,9 @@ withBackup(destination, source):
 The destination is unavailable for other operations until the block ends.
 Use `backup.remainingPages` and `backup.totalPages` to track progress.
 
-## More resources
+## Project
 
-- [API reference](https://titanomachy.github.io/nim-sqlite/)
-- [Runnable examples](examples), including [BLOBs and NULLs](examples/blobs_and_nulls.nim) and [named parameters](examples/named_parameters.nim)
-- [Safety and hardening](SAFETY.md)
-- [Changelog](CHANGELOG.md)
-
-## Development
+### Development
 
 From the repository root, run an individual example with
 `nim r --path:src examples/basic.nim` or use the Nimble tasks below.
@@ -319,6 +317,6 @@ From the repository root, run an individual example with
 | `nimble docs` | Generate the API reference and check its Nim snippets |
 | `nimble coverage` | Generate a coverage report with `lcov` and `genhtml` |
 
-## License
+### License
 
 `nim-sqlite` is released under the [MIT License](LICENSE).
