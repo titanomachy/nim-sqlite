@@ -15,7 +15,7 @@ Your users don't need to install SQLite separately.
 ## Table of contents
 
 <details open>
-<summary><strong><a href="#getting-started">Getting started</a></strong></summary>
+<summary><strong>Getting started</strong> <a href="#getting-started" aria-label="Jump to Getting started" title="Jump to section">↓</a></summary>
 
 ├── [Installation](#installation)<br>
 └── [Quick start](#quick-start)
@@ -23,7 +23,7 @@ Your users don't need to install SQLite separately.
 </details>
 
 <details open>
-<summary><strong><a href="#queries-and-data-types">Queries and data types</a></strong></summary>
+<summary><strong>Queries and data types</strong> <a href="#queries-and-data-types" aria-label="Jump to Queries and data types" title="Jump to section">↓</a></summary>
 
 ├── [Binding values](#binding-values)<br>
 ├── [Reading rows](#reading-rows)<br>
@@ -32,7 +32,7 @@ Your users don't need to install SQLite separately.
 </details>
 
 <details open>
-<summary><strong><a href="#transactions-and-statements">Transactions and statements</a></strong></summary>
+<summary><strong>Transactions and statements</strong> <a href="#transactions-and-statements" aria-label="Jump to Transactions and statements" title="Jump to section">↓</a></summary>
 
 ├── [Transactions and bulk operations](#transactions-and-bulk-operations)<br>
 └── [Prepared statements](#prepared-statements)
@@ -40,7 +40,7 @@ Your users don't need to install SQLite separately.
 </details>
 
 <details open>
-<summary><strong><a href="#database-management">Database management</a></strong></summary>
+<summary><strong>Database management</strong> <a href="#database-management" aria-label="Jump to Database management" title="Jump to section">↓</a></summary>
 
 ├── [Opening a connection](#opening-a-connection)<br>
 ├── [Handling errors](#handling-errors)<br>
@@ -49,7 +49,7 @@ Your users don't need to install SQLite separately.
 </details>
 
 <details open>
-<summary><strong>Reference</strong></summary>
+<summary><strong>Reference</strong> <a href="#reference" aria-label="Jump to Reference" title="Jump to section">↓</a></summary>
 
 ├── [Documentation](https://titanomachy.github.io/nim-sqlite/)<br>
 ├── [Examples](examples)<br>
@@ -58,7 +58,7 @@ Your users don't need to install SQLite separately.
 </details>
 
 <details open>
-<summary><strong><a href="#project">Project</a></strong></summary>
+<summary><strong>Project</strong> <a href="#project" aria-label="Jump to Project" title="Jump to section">↓</a></summary>
 
 ├── [Development](#development)<br>
 ├── [Changelog](CHANGELOG.md)<br>
@@ -345,6 +345,11 @@ withBackup(destination, source):
 
 The destination is unavailable for other operations until the block ends.
 Use `backup.remainingPages` and `backup.totalPages` to track progress.
+
+## Reference
+
+Look up signatures in the [API documentation](https://titanomachy.github.io/nim-sqlite/),
+browse the [examples](examples), or read about [safety and hardening](SAFETY.md).
 
 ## Project
 
